@@ -4,7 +4,10 @@ import { Plus, X, GraduationCap } from "lucide-react";
 export default function EducationForm({ formData, setFormData }) {
   const handleEducationChange = (index, field, value) => {
     const updatedEducation = [...formData.education];
-    updatedEducation[index][field] = value;
+    updatedEducation[index] = {
+      ...updatedEducation[index], // clone object to avoid mutation
+      [field]: value,
+    };
     setFormData({ ...formData, education: updatedEducation });
   };
 

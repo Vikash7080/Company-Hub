@@ -69,10 +69,10 @@ export default function CompanyForm() {
     setTimeout(() => {
       if (existingCompany) {
         dispatch(updateCompany(formData));
-        toast.success("Company updated successfully ✅");
+        toast.success("Company updated successfully ");
       } else {
         dispatch(addCompany({ ...formData, id: Date.now().toString() }));
-        toast.success("Company added successfully 🎉");
+        toast.success("Company added successfully ");
       }
       setLoading(false);
       navigate("/companies");
